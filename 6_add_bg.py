@@ -22,9 +22,6 @@ TARGET_FILES = [
     "A_hamburger_14_fake_B.png"
 ]
 
-# -----------------------------
-# LOAD BACKGROUNDS
-# -----------------------------
 backgrounds = []
 for folder in BACKGROUND_DIRS:
     for f in os.listdir(folder):
@@ -35,9 +32,7 @@ for folder in BACKGROUND_DIRS:
                 "folder": os.path.basename(folder)
             })
 
-# -----------------------------
-# PROCESS
-# -----------------------------
+
 for file in TARGET_FILES:
     product_path = os.path.join(PRODUCT_DIR, file)
     if not os.path.exists(product_path):
@@ -70,7 +65,6 @@ for file in TARGET_FILES:
 
         canvas = bg_img.copy()
 
-        # JUST PASTE — NO SHADOW
         canvas.paste(product, (x, y), alpha)
 
         out = f"{bg['folder']}_{bg['name']}.png"
